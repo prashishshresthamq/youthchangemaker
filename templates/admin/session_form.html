@@ -1,0 +1,93 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ action }} Session{% endblock %}
+{% block page_title %}{{ action }} Session{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('admin_sessions') }}" class="btn btn-secondary btn-sm">← Back to Sessions</a>{% endblock %}
+
+{% block content %}
+<form method="POST" style="max-width:760px;">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Session Details</div></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Session Number <small>e.g. Session 2</small></label>
+        <input type="text" name="number" class="form-input" value="{{ session.number if session else '' }}" placeholder="Session 2" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date / Week <small>e.g. Week 2</small></label>
+        <input type="text" name="date" class="form-input" value="{{ session.date if session else '' }}" placeholder="Week 2">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Session Title</label>
+      <input type="text" name="title" class="form-input" value="{{ session.title if session else '' }}" placeholder="Building Peace From the Inside Out" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Theme</label>
+      <input type="text" name="theme" class="form-input" value="{{ session.theme if session else '' }}" placeholder="Partnerships for Peace">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-textarea" placeholder="A brief summary of what was covered in this session...">{{ session.description if session else '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Key Quote</label>
+      <input type="text" name="quote" class="form-input" value="{{ session.quote if session else '' }}" placeholder="Inspiring quote from the session...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Highlights <small>One per line</small></label>
+      <textarea name="highlights" class="form-textarea" placeholder="Positive & Negative Peace&#10;8 Pillars of Positive Peace&#10;Asset-Based Community Development">{{ session.highlights | join('\n') if session and session.highlights else '' }}</textarea>
+      <div class="form-hint">Each line becomes a bullet point in the session card.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Appearance</div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Card Colour</label>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input type="color" name="color" value="{{ session.color if session else '#185FA5' }}" style="width:48px;height:38px;border:none;border-radius:8px;cursor:pointer;background:none;">
+          <input type="text" id="colorText" value="{{ session.color if session else '#185FA5' }}" class="form-input" style="font-family:monospace;" placeholder="#185FA5">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Icon Emoji</label>
+        <input type="text" name="icon" class="form-input" value="{{ session.icon if session else '🕊️' }}" placeholder="🕊️" maxlength="4">
+        <div class="form-hint">Paste a single emoji</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:8px;">
+      {% for color in ['#185FA5','#7B3FA0','#0F6E56','#D4522A','#C0392B','#1A1612','#E67E22','#2980B9'] %}
+      <button type="button" onclick="document.querySelector('[name=color]').value='{{ color }}';document.getElementById('colorText').value='{{ color }}'" style="width:32px;height:32px;border-radius:50%;background:{{ color }};border:3px solid transparent;cursor:pointer;transition:all 0.15s;" title="{{ color }}"></button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Publishing</div></div>
+    <div class="form-check">
+      <input type="checkbox" name="published" id="published" {% if not session or session.published %}checked{% endif %}>
+      <label for="published">Publish this session (visible on the website)</label>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:1.25rem;">
+    <button type="submit" class="btn btn-primary">{{ '💾 Save Changes' if action == 'Edit' else '✓ Create Session' }}</button>
+    <a href="{{ url_for('admin_sessions') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<script>
+  const colorPicker = document.querySelector('[name=color]');
+  const colorText = document.getElementById('colorText');
+  colorPicker.addEventListener('input', () => colorText.value = colorPicker.value);
+  colorText.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(colorText.value)) colorPicker.value = colorText.value; });
+</script>
+{% endblock %}

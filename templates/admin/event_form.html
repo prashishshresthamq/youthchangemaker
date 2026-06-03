@@ -1,0 +1,118 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ action }} Event{% endblock %}
+{% block page_title %}{{ action }} Event{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('admin_events') }}" class="btn btn-secondary btn-sm">← Back to Events</a>{% endblock %}
+
+{% block content %}
+<form method="POST" style="max-width:760px;">
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Event Details</div></div>
+
+    <div class="form-group">
+      <label class="form-label">Event Title</label>
+      <input type="text" name="title" class="form-input" value="{{ event.title if event else '' }}" placeholder="Community Peace Workshop — Session 5" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-textarea" placeholder="What will happen at this event? Who should come? What will participants take away?">{{ event.description if event else '' }}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select">
+          {% for cat in ['workshop','session','community','summit','social','training','other'] %}
+          <option value="{{ cat }}" {% if event and event.category == cat %}selected{% endif %}>{{ cat | capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Capacity <small>optional</small></label>
+        <input type="text" name="capacity" class="form-input" value="{{ event.capacity if event else '' }}" placeholder="e.g. 30 participants">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Date & Time</div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-input" value="{{ event.date if event else '' }}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Start Time <small>optional</small></label>
+        <input type="time" name="time" class="form-input" value="{{ event.time if event else '' }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">End Time <small>optional</small></label>
+        <input type="time" name="end_time" class="form-input" value="{{ event.end_time if event else '' }}">
+      </div>
+      <div class="form-group"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Location</div></div>
+    <div class="form-group">
+      <label class="form-label">Location Name</label>
+      <input type="text" name="location" class="form-input" value="{{ event.location if event else '' }}" placeholder="e.g. Parramatta Community Centre, Sydney">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Google Maps URL <small>optional</small></label>
+      <input type="url" name="location_url" class="form-input" value="{{ event.location_url if event else '' }}" placeholder="https://maps.google.com/...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Registration Link <small>optional</small></label>
+      <input type="url" name="register_url" class="form-input" value="{{ event.register_url if event else '' }}" placeholder="https://eventbrite.com/...">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Appearance</div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Card Colour</label>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input type="color" name="color" value="{{ event.color if event else '#D4522A' }}" style="width:48px;height:38px;border:none;border-radius:8px;cursor:pointer;">
+          <input type="text" id="colorText" value="{{ event.color if event else '#D4522A' }}" class="form-input" style="font-family:monospace;" placeholder="#D4522A">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          {% for color in ['#D4522A','#185FA5','#7B3FA0','#0F6E56','#E67E22','#C0392B','#1A1612','#2980B9'] %}
+          <button type="button" onclick="document.querySelector('[name=color]').value='{{ color }}';document.getElementById('colorText').value='{{ color }}'" style="width:28px;height:28px;border-radius:50%;background:{{ color }};border:2px solid transparent;cursor:pointer;"></button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Icon Emoji</label>
+        <input type="text" name="icon" class="form-input" value="{{ event.icon if event else '📅' }}" placeholder="📅" maxlength="4">
+        <div class="form-hint">Paste a single emoji — e.g. 🗓️ 🌍 🎤 🏘️ 🧘 🕊️</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Publishing</div></div>
+    <div class="form-check">
+      <input type="checkbox" name="published" id="published" {% if not event or event.published %}checked{% endif %}>
+      <label for="published">Publish this event (visible on the website)</label>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:1.25rem;">
+    <button type="submit" class="btn btn-primary">{{ '💾 Save Changes' if action == 'Edit' else '✓ Create Event' }}</button>
+    <a href="{{ url_for('admin_events') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<script>
+  const colorPicker = document.querySelector('[name=color]');
+  const colorText = document.getElementById('colorText');
+  colorPicker.addEventListener('input', () => colorText.value = colorPicker.value);
+  colorText.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(colorText.value)) colorPicker.value = colorText.value; });
+</script>
+{% endblock %}

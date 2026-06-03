@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Gallery — Youth Changemakers{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-hero">
+    <div class="page-hero-eyebrow">Moments & Memories</div>
+    <h1 class="page-hero-title">Our <em>Gallery</em></h1>
+    <p class="page-hero-sub">Snapshots from our sessions — the energy, the conversations, and the connections being built.</p>
+  </div>
+
+  <!-- Filter tabs -->
+  <div style="display:flex;gap:10px;margin-bottom:2.5rem;flex-wrap:wrap;" id="filterTabs">
+    <button class="filter-btn active" data-filter="all">All Sessions</button>
+    <button class="filter-btn" data-filter="session2">Session 2</button>
+    <button class="filter-btn" data-filter="session3">Session 3</button>
+    <button class="filter-btn" data-filter="session4">Session 4</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid" style="margin-bottom:5rem;">
+    <!-- Session 2 photos -->
+    <div class="gallery-item" data-session="session2">
+      <div class="gallery-placeholder"><span>🕊️</span><span>Session 2 — Activity</span></div>
+      <div class="gallery-caption">Strings activity — exploring the pillars of peace</div>
+    </div>
+    <div class="gallery-item" data-session="session2">
+      <div class="gallery-placeholder"><span>🗺️</span><span>Session 2 — Asset Mapping</span></div>
+      <div class="gallery-caption">Designing the youth festival using 6 community assets</div>
+    </div>
+    <div class="gallery-item" data-session="session2">
+      <div class="gallery-placeholder"><span>🤝</span><span>Session 2 — Group Work</span></div>
+      <div class="gallery-caption">Positive Peace Card Matching activity</div>
+    </div>
+
+    <!-- Session 3 photos -->
+    <div class="gallery-item" data-session="session3">
+      <div class="gallery-placeholder"><span>🧘</span><span>Session 3 — Mindfulness</span></div>
+      <div class="gallery-caption">Guided mindfulness practice as a group</div>
+    </div>
+    <div class="gallery-item" data-session="session3">
+      <div class="gallery-placeholder"><span>📋</span><span>Session 3 — Survey Design</span></div>
+      <div class="gallery-caption">Building our community peace survey together</div>
+    </div>
+    <div class="gallery-item" data-session="session3">
+      <div class="gallery-placeholder"><span>💬</span><span>Session 3 — Discussion</span></div>
+      <div class="gallery-caption">Exploring leadership and self-awareness</div>
+    </div>
+
+    <!-- Session 4 photos -->
+    <div class="gallery-item" data-session="session4">
+      <div class="gallery-placeholder"><span>🌱</span><span>Session 4 — Appreciative Inquiry</span></div>
+      <div class="gallery-caption">Reframing how we look at our communities</div>
+    </div>
+    <div class="gallery-item" data-session="session4">
+      <div class="gallery-placeholder"><span>❓</span><span>Session 4 — Questions</span></div>
+      <div class="gallery-caption">Practising strengths-based questioning</div>
+    </div>
+    <div class="gallery-item" data-session="session4">
+      <div class="gallery-placeholder"><span>🏘️</span><span>Session 4 — Community</span></div>
+      <div class="gallery-caption">Planning upcoming community project visits</div>
+    </div>
+  </div>
+
+  <!-- Upload note -->
+  <div style="background:var(--bg2);border-radius:var(--radius);padding:2rem;margin-bottom:4rem;display:flex;gap:1rem;align-items:flex-start;">
+    <span style="font-size:28px;">📸</span>
+    <div>
+      <h3 style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:6px;">Add your photos</h3>
+      <p style="font-size:14px;color:var(--ink2);line-height:1.6;">Got photos from the sessions? Place your images in the <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:13px;">static/images/</code> folder and update the gallery data in <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:13px;">app.py</code> to display them here.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.filter-btn {
+  padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500;
+  border: 1.5px solid var(--border); background: var(--white); color: var(--ink2);
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.gallery-item.hidden { display: none; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const filterBtns = document.querySelectorAll('.filter-btn');
+const items = document.querySelectorAll('.gallery-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    items.forEach(item => {
+      if (filter === 'all' || item.dataset.session === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Newsletters — Youth Changemakers{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-hero">
+    <div class="page-hero-eyebrow">Session Recaps & Updates</div>
+    <h1 class="page-hero-title">News<em>letters</em></h1>
+    <p class="page-hero-sub">Highlights, key learnings, and reflections from every Youth Changemakers session.</p>
+  </div>
+
+  {% if newsletters %}
+  <div style="display:flex;flex-direction:column;gap:1.5rem;margin-bottom:5rem;">
+    {% for nl in newsletters %}
+    <a href="{{ url_for('newsletter_detail', nl_id=nl.id) }}" style="display:flex;background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;text-decoration:none;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 36px rgba(26,22,18,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="width:6px;background:{{ nl.color }};flex-shrink:0;"></div>
+      <div style="width:80px;background:{{ nl.color }}11;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:36px;padding:1.5rem;">{{ nl.icon or '📰' }}</div>
+      <div style="padding:1.5rem;flex:1;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+          {% if nl.session_tag %}<span style="background:{{ nl.color }}22;color:{{ nl.color }};font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;">{{ nl.session_tag }}</span>{% endif %}
+          <span style="font-size:12px;color:var(--ink3);">{{ nl.created_at }}</span>
+        </div>
+        <h2 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px;">{{ nl.title }}</h2>
+        {% if nl.subject %}<p style="font-size:14px;color:var(--ink2);margin:0;">{{ nl.subject }}</p>{% endif %}
+      </div>
+      <div style="display:flex;align-items:center;padding:1.5rem;color:{{ nl.color }};font-size:20px;flex-shrink:0;">→</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:5rem 2rem;color:var(--ink3);">
+    <div style="font-size:48px;margin-bottom:1rem;">📰</div>
+    <h3 style="font-family:'Fraunces',serif;font-size:24px;color:var(--ink2);margin-bottom:0.5rem;">No newsletters yet</h3>
+    <p>Check back soon for session recaps and updates.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

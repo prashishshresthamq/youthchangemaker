@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block page_title %}Gallery{% endblock %}
+
+{% block content %}
+<!-- Upload form -->
+<div class="card" style="margin-bottom:1.25rem;">
+  <div class="card-header"><div class="card-title">Upload Photos</div></div>
+  <form method="POST" action="{{ url_for('admin_gallery_upload') }}" enctype="multipart/form-data">
+    <div class="upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+      <input type="file" id="photoInput" name="photos" multiple accept="image/*" onchange="updateFileLabel(this)">
+      <div class="upload-area-icon">📸</div>
+      <p id="uploadLabel">Click to select photos, or drag & drop here</p>
+      <small>PNG, JPG, WEBP, GIF supported</small>
+    </div>
+    <div class="form-row" style="margin-top:1rem;">
+      <div class="form-group">
+        <label class="form-label">Caption <small>optional</small></label>
+        <input type="text" name="caption" class="form-input" placeholder="e.g. Session 2 — Strings activity">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Session Tag</label>
+        <select name="session_tag" class="form-select">
+          <option value="">— No tag —</option>
+          <option value="session2">Session 2</option>
+          <option value="session3">Session 3</option>
+          <option value="session4">Session 4</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">⬆ Upload Photos</button>
+  </form>
+</div>
+
+<!-- Gallery grid -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">All Photos ({{ items|length }})</div>
+  </div>
+  {% if items %}
+  <div class="admin-gallery-grid">
+    {% for item in items %}
+    <div class="admin-gallery-item">
+      <div class="admin-gallery-thumb">
+        <img src="{{ url_for('static', filename='uploads/' + item.filename) }}" alt="{{ item.caption }}" onerror="this.parentElement.innerHTML='<div class=\'thumb-placeholder\'>🖼️</div>'">
+      </div>
+      <div class="admin-gallery-info">
+        <p title="{{ item.caption }}">{{ item.caption or 'No caption' }}</p>
+        <small>{{ item.session_tag or 'Untagged' }} · {{ item.uploaded_at }}</small>
+      </div>
+      <div class="admin-gallery-actions">
+        <form method="POST" action="{{ url_for('admin_gallery_delete', item_id=item.id) }}" onsubmit="return confirm('Delete this photo?')">
+          <button type="submit" class="btn btn-danger btn-sm" style="width:100%;">🗑 Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">🖼️</div>
+    <h3>No photos yet</h3>
+    <p>Upload your first photos using the form above.</p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+function updateFileLabel(input) {
+  const label = document.getElementById('uploadLabel');
+  if (input.files.length > 0) {
+    label.textContent = `${input.files.length} file(s) selected — ready to upload`;
+    label.style.color = '#D4522A';
+    label.style.fontWeight = '600';
+  }
+}
+
+const uploadArea = document.getElementById('uploadArea');
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('drag-over');
+  const input = document.getElementById('photoInput');
+  input.files = e.dataTransfer.files;
+  updateFileLabel(input);
+});
+</script>
+{% endblock %}

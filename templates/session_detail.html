@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ session.number }}: {{ session.title }} — Youth Changemakers{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top:3rem; padding-bottom:5rem;">
+
+  <a href="{{ url_for('sessions') }}" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-bottom:2rem;">← Back to sessions</a>
+
+  <div class="session-detail-header" style="background:{{ session.color }};" data-icon="{{ session.icon }}">
+    <div class="detail-num">{{ session.number }} · {{ session.theme }}</div>
+    <h1 class="detail-title">{{ session.title }}</h1>
+    <p class="detail-theme">{{ session.date }}</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="detail-card">
+        <h3>About this session</h3>
+        <p style="color:var(--ink2);line-height:1.8;font-size:15px;">{{ session.description }}</p>
+      </div>
+
+      <div class="detail-card">
+        <h3>Session highlights</h3>
+        <ul class="highlight-list">
+          {% for highlight in session.highlights %}
+          <li>
+            <div class="hl-dot" style="background:{{ session.color }};"></div>
+            <span style="font-size:14px;color:var(--ink2);">{{ highlight }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-quote">
+        "{{ session.quote }}"
+      </div>
+    </div>
+
+    <div class="detail-sidebar">
+      <div class="detail-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-size:16px;margin-bottom:1rem;">Quick info</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:22px;">{{ session.icon }}</span>
+            <div>
+              <div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;">Session</div>
+              <div style="font-size:14px;font-weight:500;">{{ session.number }}</div>
+            </div>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Theme</div>
+            <div style="font-size:14px;">{{ session.theme }}</div>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Program</div>
+            <div style="font-size:14px;">Partnerships for Peace</div>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Organiser</div>
+            <div style="font-size:14px;">NSW Global Links</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3 style="font-size:16px;margin-bottom:1rem;">Other sessions</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          {% for s in all_sessions %}
+          {% if s.id != session.id %}
+          <a href="{{ url_for('session_detail', session_id=s.id) }}" style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--bg2);border-radius:8px;transition:background 0.2s;" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--bg2)'">
+            <span style="font-size:20px;">{{ s.icon }}</span>
+            <div>
+              <div style="font-size:11px;color:var(--ink3);">{{ s.number }}</div>
+              <div style="font-size:13px;font-weight:500;">{{ s.title }}</div>
+            </div>
+          </a>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

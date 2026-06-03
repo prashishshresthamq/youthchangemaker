@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Youth Changemakers — Building Peace From Within{% endblock %}
+
+{% block content %}
+<section class="hero container">
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up fade-up-1">🕊️ Partnerships for Peace · NSW Global Links</div>
+    <h1 class="hero-title fade-up fade-up-2">
+      Young people <em>changing</em>
+      <span class="line2">their world.</span>
+    </h1>
+    <p class="hero-desc fade-up fade-up-3">
+      A workshop program empowering young leaders to understand peace, discover community strengths, and take meaningful action — starting from within.
+    </p>
+    <div class="hero-actions fade-up fade-up-4">
+      <a href="{{ url_for('newsletters') }}" class="btn btn-primary">Read Newsletters →</a>
+      <a href="{{ url_for('events') }}" class="btn btn-outline">Upcoming Events</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-5">
+      <div class="stat-item"><div class="stat-num">{{ newsletters|length }}</div><div class="stat-label">Newsletters</div></div>
+      <div class="stat-item"><div class="stat-num">NSW</div><div class="stat-label">Global Links</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Community impact</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      {% for nl in newsletters[:3] %}
+      <div class="hero-card">
+        <div class="hc-tag" style="background:{{ nl.color }}22;color:{{ nl.color }};">{{ nl.session_tag or 'Newsletter' }}</div>
+        <div class="hc-title">{{ nl.title[:45] }}{% if nl.title|length > 45 %}…{% endif %}</div>
+        <div class="hc-desc">{{ nl.created_at }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Latest updates</div>
+      <h2 class="section-title">News<em>letters</em></h2>
+      <p class="section-sub">Session recaps, highlights, and key learnings from each workshop.</p>
+    </div>
+    <div class="sessions-grid">
+      {% for nl in newsletters %}
+      <div class="session-card fade-up">
+        <div class="sc-header" style="background:{{ nl.color }};">
+          <div class="sc-icon">{{ nl.icon or '📰' }}</div>
+          <div class="sc-num">{{ nl.session_tag or 'Newsletter' }}</div>
+          <div class="sc-title">{{ nl.title }}</div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-theme">{{ nl.created_at }}</div>
+          <p class="sc-desc">{{ nl.subject or nl.title }}</p>
+        </div>
+        <div class="sc-footer">
+          <a href="{{ url_for('newsletter_detail', nl_id=nl.id) }}" class="sc-link" style="color:{{ nl.color }};">Read newsletter →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="quote-block">
+    <div class="quote-text">Leadership begins with awareness — not with a position, not with a title.</div>
+    <div class="quote-source">— Youth Changemakers, Session 3</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">What we believe</div>
+      <h2 class="section-title">Our <em>principles</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div class="value-item"><div class="value-icon" style="background:#FEF0EB;">🌍</div><div><h3>Community-Centred</h3><p>Local people are the experts. Change comes from within.</p></div></div>
+      <div class="value-item"><div class="value-icon" style="background:#E6F1FB;">💡</div><div><h3>Strengths-Based</h3><p>We build on what's working, not just what's broken.</p></div></div>
+      <div class="value-item"><div class="value-icon" style="background:#E1F5EE;">🤝</div><div><h3>Collaborative</h3><p>Separation creates conflict. Connection creates peace.</p></div></div>
+      <div class="value-item"><div class="value-icon" style="background:#F3EAF9;">🧘</div><div><h3>Mindful</h3><p>We lead others by first learning to lead ourselves.</p></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

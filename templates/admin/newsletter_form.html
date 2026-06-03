@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ action }} Newsletter{% endblock %}
+{% block page_title %}{{ action }} Newsletter{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('admin_newsletters') }}" class="btn btn-secondary btn-sm">← Back</a>{% endblock %}
+
+{% block content %}
+<form method="POST" style="max-width:760px;">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Newsletter Details</div></div>
+
+    <div class="form-group">
+      <label class="form-label">Title <small>Internal CMS name</small></label>
+      <input type="text" name="title" class="form-input" value="{{ newsletter.title if newsletter else '' }}" placeholder="Session 2 Newsletter — Building Peace" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Subject Line <small>Shown as subtitle on the website</small></label>
+      <input type="text" name="subject" class="form-input" value="{{ newsletter.subject if newsletter else '' }}" placeholder="🕊️ Session 2 Recap: Building Peace From the Inside Out">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Session Tag</label>
+      <select name="session_tag" class="form-select">
+        <option value="">— No tag —</option>
+        {% for tag in ['session2','session3','session4','session5','session6'] %}
+        <option value="{{ tag }}" {% if newsletter and newsletter.session_tag == tag %}selected{% endif %}>{{ tag | capitalize }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Content <small>HTML supported — paste your newsletter HTML here</small></label>
+      <textarea name="content" class="form-textarea" style="min-height:400px;font-family:monospace;font-size:13px;">{{ newsletter.content if newsletter else '' }}</textarea>
+      <div class="form-hint">Tip: Paste the full HTML content from your newsletter design. It will render exactly on the website.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Appearance</div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Card Colour</label>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input type="color" name="color" value="{{ newsletter.color if newsletter else '#185FA5' }}" style="width:48px;height:38px;border:none;border-radius:8px;cursor:pointer;">
+          <input type="text" id="colorText" value="{{ newsletter.color if newsletter else '#185FA5' }}" class="form-input" style="font-family:monospace;" placeholder="#185FA5">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          {% for color in ['#185FA5','#7B3FA0','#0F6E56','#D4522A','#E67E22','#C0392B','#1A1612','#2980B9'] %}
+          <button type="button" onclick="document.querySelector('[name=color]').value='{{ color }}';document.getElementById('colorText').value='{{ color }}'" style="width:28px;height:28px;border-radius:50%;background:{{ color }};border:2px solid transparent;cursor:pointer;"></button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Icon Emoji</label>
+        <input type="text" name="icon" class="form-input" value="{{ newsletter.icon if newsletter else '📰' }}" placeholder="📰" maxlength="4">
+        <div class="form-hint">e.g. 🕊️ 🧘 🌱 📰 🌍</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Publishing</div></div>
+    <div class="form-check">
+      <input type="checkbox" name="published" id="published" {% if not newsletter or newsletter.published %}checked{% endif %}>
+      <label for="published">Publish this newsletter (visible on the website)</label>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:1.25rem;">
+    <button type="submit" class="btn btn-primary">{{ '💾 Save Changes' if action == 'Edit' else '✓ Create Newsletter' }}</button>
+    <a href="{{ url_for('admin_newsletters') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<script>
+  const colorPicker = document.querySelector('[name=color]');
+  const colorText = document.getElementById('colorText');
+  colorPicker.addEventListener('input', () => colorText.value = colorPicker.value);
+  colorText.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(colorText.value)) colorPicker.value = colorText.value; });
+</script>
+{% endblock %}

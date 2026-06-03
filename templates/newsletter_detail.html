@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ newsletter.title }} — Youth Changemakers{% endblock %}
+
+{% block content %}
+<div class="container-sm" style="padding-top:3rem;padding-bottom:5rem;">
+
+  <a href="{{ url_for('newsletters') }}" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-bottom:2rem;">← Back to Newsletters</a>
+
+  <!-- Header -->
+  <div style="background:{{ newsletter.color }};border-radius:var(--radius);padding:3rem 2.5rem;color:#fff;margin-bottom:2rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-20px;right:-20px;font-size:140px;opacity:0.1;line-height:1;">{{ newsletter.icon or '📰' }}</div>
+    {% if newsletter.session_tag %}
+    <span style="background:rgba(255,255,255,0.2);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:12px;">{{ newsletter.session_tag }}</span>
+    {% endif %}
+    <h1 style="font-family:'Fraunces',serif;font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.1;margin-bottom:8px;">{{ newsletter.title }}</h1>
+    {% if newsletter.subject %}<p style="opacity:0.8;font-size:15px;margin:0;">{{ newsletter.subject }}</p>{% endif %}
+    <p style="opacity:0.6;font-size:13px;margin-top:12px;">{{ newsletter.created_at }}</p>
+  </div>
+
+  <!-- Content -->
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;margin-bottom:2rem;">
+    {{ newsletter.content | safe }}
+  </div>
+
+  <!-- Other newsletters -->
+  {% if others %}
+  <div style="margin-top:3rem;">
+    <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">More Newsletters</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% for n in others %}
+      <a href="{{ url_for('newsletter_detail', nl_id=n.id) }}" style="display:flex;align-items:center;gap:12px;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);transition:background 0.15s;" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='var(--white)'">
+        <div style="width:36px;height:36px;border-radius:8px;background:{{ n.color }};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">{{ n.icon or '📰' }}</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">{{ n.title }}</div>
+          <div style="font-size:11px;color:var(--ink3);">{{ n.created_at }}</div>
+        </div>
+        <span style="color:{{ n.color }};font-size:16px;">→</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
